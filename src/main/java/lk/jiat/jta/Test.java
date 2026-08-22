@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lk.jiat.jta.ejb.UserBean;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 
 @WebServlet("/test")
@@ -21,6 +22,7 @@ public class Test extends HttpServlet {
 
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        userBean.register("norlan", "nor@gmail.com", "1234");
+//        userBean.register("norlan", "ne@gmail.com", "1234");
+        userBean.transfer(100200300L, 100200301L, new BigDecimal("1000"));
     }
 }
